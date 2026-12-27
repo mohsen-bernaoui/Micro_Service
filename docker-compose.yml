@@ -1,0 +1,29 @@
+# Local demo only: the passwords are not secrets.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: marketplace
+      MYSQL_USER: marketplace
+      MYSQL_PASSWORD: marketplace
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-umarketplace", "-pmarketplace"]
+      interval: 5s
+      retries: 30
+
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/marketplace
+      SPRING_PROFILES_ACTIVE: demo
+    ports:
+      - "127.0.0.1:8090:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  data:

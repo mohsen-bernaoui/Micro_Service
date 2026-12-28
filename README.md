@@ -17,7 +17,7 @@ docker compose up --build
 
 Then open <http://localhost:8090/docs>. The demo data is invented.
 
-<img src="docs/api.png" alt="The API in Swagger UI" width="560">
+<img src="docs/api.png" alt="The API endpoints in Swagger UI: catalogue, members, orders and complaints" width="100%">
 
 ## The rules it enforces
 
